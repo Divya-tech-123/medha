@@ -16,21 +16,20 @@ const Academics = ({ onOpenEnquiry }) => {
     const mm = gsap.matchMedia();
 
     mm.add('(min-width: 769px)', () => {
-      if (spineFillRef.current) {
-        gsap.fromTo(
-          spineFillRef.current,
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '.acad-timeline-wrap',
-              start: 'top 65%',
-              end: 'bottom 70%',
-              scrub: true
-            }
+      const curvePath = spineFillRef.current;
+      if (curvePath && typeof curvePath.getTotalLength === 'function') {
+        const len = curvePath.getTotalLength();
+        gsap.set(curvePath, { strokeDasharray: len, strokeDashoffset: len });
+        gsap.to(curvePath, {
+          strokeDashoffset: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.acad-timeline-wrap',
+            start: 'top 65%',
+            end: 'bottom 70%',
+            scrub: true
           }
-        );
+        });
       }
 
       gsap.utils.toArray('.acad-stage-row').forEach((row, idx) => {
@@ -125,11 +124,26 @@ const Academics = ({ onOpenEnquiry }) => {
           ))}
         </div>
 
-        {/* Scroll-Scrubbed Vertical Timeline (Desktop) / Swipeable Deck (Mobile) */}
+        {/* Scroll-Scrubbed Curved Timeline (Desktop) / Swipeable Deck (Mobile) */}
         <div className="acad-timeline-wrap">
-          <div className="acad-spine-track" aria-hidden="true">
-            <div className="acad-spine-fill" ref={spineFillRef} />
-          </div>
+          <svg
+            className="acad-spine-svg"
+            viewBox="0 0 240 1000"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              className="acad-spine-bg"
+              d="M 120 0 C 40 120, 40 190, 120 250 C 200 310, 200 440, 120 500 C 40 560, 40 690, 120 750 C 200 810, 200 920, 120 1000"
+              fill="none"
+            />
+            <path
+              ref={spineFillRef}
+              className="acad-spine-curve-fill"
+              d="M 120 0 C 40 120, 40 190, 120 250 C 200 310, 200 440, 120 500 C 40 560, 40 690, 120 750 C 200 810, 200 920, 120 1000"
+              fill="none"
+            />
+          </svg>
 
           <div className="acad-stages-list" ref={listRef} onScroll={handleMobileScroll}>
             {academicsData.stages.map((stage, idx) => {
