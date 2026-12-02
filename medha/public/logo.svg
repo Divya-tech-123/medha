@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" fill="none">
+  <!-- Crest Emblem -->
+  <g transform="translate(10, 10)">
+    <!-- Outer Shield Outline -->
+    <path d="M40 0 C65 0 78 12 78 35 C78 62 40 80 40 80 C40 80 2 62 2 35 C2 12 15 0 40 0 Z" fill="#142B45" stroke="#C6A46A" stroke-width="2.5"/>
+    <!-- Inner Accent Shield -->
+    <path d="M40 5 C60 5 72 15 72 35 C72 58 40 73 40 73 C40 73 8 58 8 35 C8 15 20 5 40 5 Z" fill="none" stroke="#C6A46A" stroke-width="1" stroke-dasharray="2 2" opacity="0.6"/>
+    <!-- Open Book of Wisdom -->
+    <path d="M24 45 C30 42 36 43 40 45 C44 43 50 42 56 45 L56 31 C50 28 44 29 40 31 C36 29 30 28 24 31 Z" fill="#F8F6F0" opacity="0.95"/>
+    <line x1="40" y1="31" x2="40" y2="45" stroke="#142B45" stroke-width="1.5"/>
+    <!-- Star of Intellect (Medha) -->
+    <path d="M40 16 L42 21 L47 21 L43 24 L45 29 L40 26 L35 29 L37 24 L33 21 L38 21 Z" fill="#C6A46A"/>
+    <!-- Laurel Leaves -->
+    <path d="M20 38 C17 33 18 27 22 23" stroke="#C6A46A" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <path d="M60 38 C63 33 62 27 58 23" stroke="#C6A46A" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- Text Brandmark -->
+  <text x="105" y="44" font-family="'Playfair Display', Georgia, serif" font-size="28" font-weight="700" letter-spacing="3" fill="#FFFFFF">MEDHA</text>
+  <text x="106" y="64" font-family="'Manrope', sans-serif" font-size="9.5" font-weight="600" letter-spacing="4.5" fill="#C6A46A">INTERNATIONAL SCHOOLS</text>
+  <text x="106" y="77" font-family="'Manrope', sans-serif" font-size="7.5" font-weight="500" letter-spacing="1.5" fill="#EAECEF" opacity="0.75">HYDERABAD • CBSE AFFILIATED</text>
+</svg>

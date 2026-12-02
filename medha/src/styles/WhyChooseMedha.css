@@ -1,0 +1,218 @@
+/* ==========================================================================
+   WHY CHOOSE MEDHA — CINEMATIC STICKY-SCROLL CHOREOGRAPHY
+   ========================================================================== */
+
+.why-section {
+  padding: var(--section-py) 0;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.why-cine-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.why-sticky-col {
+  position: sticky;
+  top: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.why-tracker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--slate-200);
+}
+
+.why-tracker-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--slate-500);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.why-tracker-item:hover {
+  color: var(--slate-900);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.why-tracker-item.is-active {
+  color: var(--cobalt-600);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-xs);
+  transform: translateX(4px);
+}
+
+.why-tracker-num {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--cobalt-600);
+}
+
+.why-cards-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.why-cine-card {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: stretch;
+}
+
+.why-cine-media {
+  position: relative;
+  min-height: 250px;
+  overflow: hidden;
+  background: var(--slate-100);
+}
+
+.why-cine-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.why-cine-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  background: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.why-cine-body {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+}
+
+.why-cine-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.why-cine-body p {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--slate-600);
+}
+
+.why-cine-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.why-cine-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-full);
+  background: var(--cobalt-50);
+  color: var(--cobalt-700);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .why-cine-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .why-sticky-col {
+    position: static;
+  }
+
+  .why-tracker-list {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .why-cine-layout {
+    gap: 20px;
+  }
+
+  .why-cards-stream {
+    flex-direction: row;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+    margin: 0 -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+    scrollbar-width: none;
+  }
+
+  .why-cards-stream::-webkit-scrollbar {
+    display: none;
+  }
+
+  .why-cine-card {
+    flex: 0 0 min(78vw, 272px);
+    scroll-snap-align: start;
+    grid-template-columns: 1fr;
+  }
+
+  .why-cine-media {
+    min-height: 125px;
+    height: 125px;
+  }
+
+  .why-cine-body {
+    padding: 14px;
+    gap: 6px;
+    justify-content: flex-start;
+  }
+
+  .why-cine-body h3 {
+    font-size: 1rem;
+  }
+
+  .why-cine-body p {
+    font-size: 0.81rem;
+    line-height: 1.46;
+  }
+
+  .why-cine-chip {
+    padding: 4px 8px;
+    font-size: 0.69rem;
+  }
+}

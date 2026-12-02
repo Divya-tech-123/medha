@@ -1,0 +1,202 @@
+/* ==========================================================================
+   ENQUIRY MODAL — CRISP 2-STEP DIALOG
+   ========================================================================== */
+
+.enquiry-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.enquiry-modal-card {
+  width: 100%;
+  max-width: 500px;
+  background: #FFFFFF;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--slate-200);
+  box-shadow: var(--shadow-lg);
+  padding: 28px;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.enquiry-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.enquiry-modal-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.enquiry-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--slate-200);
+  background: var(--slate-50);
+  color: var(--slate-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.enquiry-close-btn:hover {
+  background: var(--slate-100);
+}
+
+.enquiry-step-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.enquiry-step-bar span {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--slate-100);
+  color: var(--slate-500);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.enquiry-step-bar span.is-active {
+  background: var(--cobalt-50);
+  color: var(--cobalt-700);
+  border: 1px solid var(--cobalt-200);
+}
+
+.enquiry-step-bar span.is-done {
+  background: var(--cobalt-600);
+  color: #FFFFFF;
+}
+
+.enquiry-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.enquiry-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.enquiry-field span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--slate-700);
+}
+
+.enquiry-field input,
+.enquiry-field select,
+.enquiry-field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--slate-300);
+  background: #FFFFFF;
+  color: var(--slate-900);
+  font-size: 0.92rem;
+}
+
+.enquiry-field input:focus,
+.enquiry-field select:focus,
+.enquiry-field textarea:focus {
+  outline: none;
+  border-color: var(--cobalt-600);
+  box-shadow: 0 0 0 3px var(--cobalt-100);
+}
+
+.enquiry-err {
+  font-style: normal;
+  font-size: 0.78rem;
+  color: var(--color-error);
+  font-weight: 500;
+}
+
+.enquiry-btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.enquiry-trust-note {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--slate-200);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--slate-500);
+}
+
+.enquiry-trust-note svg {
+  color: var(--cobalt-600);
+  flex-shrink: 0;
+}
+
+.enquiry-success {
+  text-align: center;
+  padding: 20px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.enquiry-success-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-full);
+  background: var(--cobalt-50);
+  color: var(--cobalt-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.enquiry-success h4 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.enquiry-success p {
+  font-size: 0.94rem;
+  color: var(--slate-600);
+}
+
+@media (max-width: 480px) {
+  .enquiry-modal-card {
+    padding: 18px;
+  }
+
+  .enquiry-modal-header h3 {
+    font-size: 1.2rem;
+  }
+
+  .enquiry-step-bar span {
+    font-size: 0.72rem;
+    padding: 7px 8px;
+  }
+}

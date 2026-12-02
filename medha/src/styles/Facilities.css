@@ -1,0 +1,400 @@
+/* ==========================================================================
+   FACILITIES — SIDE-BY-SIDE FLOATING CARDS MARQUEE
+   ========================================================================== */
+
+.facilities-section {
+  position: relative;
+  padding: 80px 0;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0F4FB 52%, #FFFFFF 100%);
+  border-bottom: 1px solid var(--slate-200);
+  overflow: hidden;
+}
+
+.fac-ambient-glow {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 820px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(15, 45, 107, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.fac-container {
+  position: relative;
+  z-index: 2;
+}
+
+.fac-float-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+/* Side-by-Side Horizontal Floating Viewport */
+.fac-marquee-viewport {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 28px 0 36px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.fac-marquee-track {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  width: max-content;
+  animation: facSideGlide 38s linear infinite;
+  will-change: transform;
+}
+
+.fac-marquee-viewport:hover .fac-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes facSideGlide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes facFloatEven {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes facFloatOdd {
+  0%, 100% {
+    transform: translateY(-8px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.fac-float-card {
+  position: relative;
+  flex: 0 0 340px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: var(--radius-2xl);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 22px 44px -16px rgba(15, 23, 42, 0.13),
+    0 6px 16px -4px rgba(37, 99, 235, 0.08);
+  transition: border-color 0.25s ease, box-shadow 0.35s ease;
+}
+
+.fac-float-card.float-even {
+  animation: facFloatEven 5.2s ease-in-out infinite;
+}
+
+.fac-float-card.float-odd {
+  animation: facFloatOdd 5.8s ease-in-out infinite;
+}
+
+.fac-float-card:hover {
+  animation-play-state: paused;
+  border-color: var(--cobalt-500);
+  box-shadow:
+    0 32px 60px -16px rgba(15, 23, 42, 0.2),
+    0 14px 28px -8px rgba(37, 99, 235, 0.22);
+}
+
+.fac-float-media {
+  position: relative;
+  height: 170px;
+  margin: 10px 10px 0;
+  border-radius: calc(var(--radius-2xl) - 8px);
+  overflow: hidden;
+  background: var(--slate-100);
+}
+
+.fac-float-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fac-float-card:hover .fac-float-img {
+  transform: scale(1.07);
+}
+
+.fac-float-num {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.fac-float-icon-badge {
+  position: relative;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 22px;
+  border-radius: var(--radius-md);
+  background: var(--cobalt-600);
+  color: #FFFFFF;
+  border: 3px solid #FFFFFF;
+  box-shadow: var(--shadow-cobalt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fac-float-body {
+  padding: 12px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
+.fac-float-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.fac-float-body p {
+  font-size: 0.85rem;
+  line-height: 1.54;
+  color: var(--slate-600);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fac-float-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fac-float-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: var(--radius-full);
+  background: var(--cobalt-50);
+  color: var(--cobalt-700);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.fac-float-link {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--slate-100);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cobalt-600);
+}
+
+/* Detail Modal */
+.fac-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(2, 6, 23, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.fac-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  background: #FFFFFF;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.fac-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--slate-200);
+  color: var(--slate-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.fac-modal-media {
+  height: 240px;
+  background: var(--slate-100);
+}
+
+.fac-modal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fac-modal-body {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fac-modal-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.fac-modal-body p {
+  font-size: 0.94rem;
+  line-height: 1.64;
+  color: var(--slate-600);
+}
+
+.fac-modal-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.fac-modal-feat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--slate-800);
+}
+
+.fac-modal-feat-item svg {
+  color: var(--cobalt-600);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fac-marquee-track,
+  .fac-float-card.float-even,
+  .fac-float-card.float-odd {
+    animation: none;
+  }
+
+  .fac-marquee-viewport {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .facilities-section {
+    padding: var(--section-py) 0;
+  }
+
+  .fac-ambient-glow {
+    width: 100%;
+    height: 220px;
+  }
+
+  .fac-float-header {
+    margin-bottom: 16px;
+  }
+
+  .fac-marquee-viewport {
+    padding: 14px 0 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .fac-float-card {
+    flex: 0 0 min(72vw, 236px);
+    border-radius: var(--radius-md);
+  }
+
+  .fac-float-media {
+    height: 108px;
+    margin: 7px 7px 0;
+    border-radius: var(--radius-sm);
+  }
+
+  .fac-float-icon-badge {
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 14px;
+  }
+
+  .fac-float-body {
+    padding: 8px 12px 12px;
+    gap: 5px;
+  }
+
+  .fac-float-tag {
+    font-size: 0.68rem;
+    padding: 3px 7px;
+  }
+
+  .fac-float-body h3 {
+    font-size: 0.96rem;
+  }
+
+  .fac-float-body p {
+    font-size: 0.8rem;
+  }
+
+  .fac-modal-media {
+    height: 165px;
+  }
+
+  .fac-modal-body {
+    padding: 16px;
+  }
+
+  .fac-modal-features {
+    grid-template-columns: 1fr;
+  }
+}

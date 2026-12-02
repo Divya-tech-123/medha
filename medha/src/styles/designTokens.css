@@ -1,0 +1,80 @@
+/* ==========================================================================
+   MEDHA INTERNATIONAL SCHOOLS — WHITE & DEEP BLUE DESIGN SYSTEM
+   Strictly Pure White (#FFFFFF) · Deep Blue (#091B45 / #0F2D6B)
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg-page: #FFFFFF;
+  --bg-subtle: #F6F9FD;
+  --bg-muted: #EDF2FA;
+  --bg-card: #FFFFFF;
+  --bg-dark: #091B45;
+  --bg-dark-elevated: #0F2963;
+
+  /* Deep Blue Scale */
+  --cobalt-50: #F0F4FB;
+  --cobalt-100: #DCE6F7;
+  --cobalt-200: #B8CCF0;
+  --cobalt-500: #19429B;
+  --cobalt-600: #0F2D6B;
+  --cobalt-700: #0B2254;
+  --cobalt-800: #091B45;
+  --cobalt-900: #061333;
+
+  /* Deep Blue Ink & Border Scale (No grey/black) */
+  --slate-950: #061333;
+  --slate-900: #091B45;
+  --slate-800: #0F2963;
+  --slate-700: #1B366D;
+  --slate-600: #364F82;
+  --slate-500: #5A709C;
+  --slate-400: #8FA0C0;
+  --slate-300: #C5D2E8;
+  --slate-200: #DDE6F4;
+  --slate-100: #EDF2FA;
+  --slate-50: #F6F9FD;
+
+  /* Semantic Aliases */
+  --color-primary: #0F2D6B;
+  --color-primary-hover: #091B45;
+  --color-primary-soft: #F0F4FB;
+  --color-ink: #091B45;
+  --color-ink-secondary: #364F82;
+  --color-ink-muted: #5A709C;
+  --color-border: #DDE6F4;
+  --color-border-strong: #C5D2E8;
+  --color-success: #0F2D6B;
+  --color-warning: #0F2D6B;
+  --color-error: #B91C1C;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  /* Elevation & Shadows (Deep Blue tinted) */
+  --shadow-xs: 0 1px 2px rgba(9, 27, 69, 0.05);
+  --shadow-sm: 0 2px 8px -2px rgba(9, 27, 69, 0.08), 0 1px 3px rgba(9, 27, 69, 0.04);
+  --shadow-md: 0 10px 25px -5px rgba(9, 27, 69, 0.1), 0 4px 10px -4px rgba(9, 27, 69, 0.05);
+  --shadow-lg: 0 20px 45px -12px rgba(9, 27, 69, 0.16);
+  --shadow-cobalt: 0 12px 28px -6px rgba(15, 45, 107, 0.32);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.18s var(--ease-out);
+  --transition-normal: 0.3s var(--ease-out);
+  --transition-slow: 0.55s var(--ease-out);
+
+  /* Layout */
+  --container-max: 1280px;
+  --section-py: 96px;
+}

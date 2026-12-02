@@ -1,0 +1,308 @@
+/* ==========================================================================
+   FLOATING GLASSMORPHIC PILL NAVBAR
+   ========================================================================== */
+
+.floating-navbar-wrap {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.floating-nav-shell {
+  pointer-events: auto;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 62px;
+  padding: 0 10px 0 18px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.floating-navbar-wrap.is-scrolled .floating-nav-shell {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: var(--slate-200);
+  box-shadow: 0 16px 38px -12px rgba(15, 23, 42, 0.16);
+}
+
+.fnav-brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.fnav-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Center Segmented Pill */
+.fnav-center-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  background: rgba(241, 245, 249, 0.78);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.fnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 13px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-display);
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--slate-700);
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.fnav-link:hover,
+.fnav-link.is-active {
+  background: #FFFFFF;
+  color: var(--cobalt-600);
+  box-shadow: var(--shadow-xs);
+}
+
+.fnav-chevron {
+  transition: transform var(--transition-fast);
+}
+
+.fnav-chevron.is-rotated {
+  transform: rotate(180deg);
+}
+
+/* Right Actions */
+.fnav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fnav-visit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-display);
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--slate-700);
+  background: transparent;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.fnav-visit-btn:hover {
+  background: var(--slate-100);
+  color: var(--cobalt-600);
+}
+
+.fnav-apply-btn {
+  padding: 9px 18px;
+  font-size: 0.835rem;
+}
+
+.fnav-mobile-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--slate-200);
+  background: #FFFFFF;
+  color: var(--slate-900);
+  cursor: pointer;
+}
+
+/* Floating Popover Mega Menu */
+.fnav-popover {
+  pointer-events: auto;
+  max-width: 760px;
+  margin: 10px auto 0;
+  padding: 22px;
+  border-radius: var(--radius-2xl);
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--slate-200);
+  box-shadow: var(--shadow-lg);
+}
+
+.fnav-popover-head {
+  margin-bottom: 14px;
+}
+
+.fnav-popover-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.fnav-popover-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.fnav-popover-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px;
+  border-radius: var(--radius-md);
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.fnav-popover-card:hover {
+  background: #FFFFFF;
+  border-color: var(--cobalt-200);
+  transform: translateY(-2px);
+}
+
+.fnav-popover-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--cobalt-50);
+  color: var(--cobalt-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fnav-popover-card h4 {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  margin-bottom: 2px;
+}
+
+.fnav-popover-card p {
+  font-size: 0.78rem;
+  color: var(--slate-600);
+}
+
+/* Mobile Drawer */
+.fnav-mobile-drawer {
+  pointer-events: auto;
+  max-width: 540px;
+  margin: 10px auto 0;
+  padding: 20px;
+  border-radius: var(--radius-2xl);
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fnav-mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fnav-mobile-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  border-radius: var(--radius-md);
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--slate-900);
+}
+
+.fnav-mobile-footer {
+  padding-top: 14px;
+  border-top: 1px solid var(--slate-200);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fnav-mobile-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  font-size: 0.82rem;
+  color: var(--slate-600);
+}
+
+.fnav-mobile-contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 1080px) {
+  .fnav-center-links,
+  .fnav-visit-btn,
+  .fnav-popover {
+    display: none;
+  }
+
+  .fnav-mobile-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 540px) {
+  .floating-navbar-wrap {
+    top: 10px;
+    padding: 0 12px;
+  }
+
+  .floating-nav-shell {
+    height: 54px;
+    padding: 0 8px 0 14px;
+  }
+
+  .fnav-logo {
+    height: 30px;
+  }
+
+  .fnav-mobile-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .fnav-mobile-drawer {
+    padding: 16px;
+    max-height: calc(100dvh - 82px);
+    overflow-y: auto;
+  }
+
+  .fnav-apply-btn {
+    display: none;
+  }
+}

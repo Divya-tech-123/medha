@@ -1,0 +1,106 @@
+/* ==========================================================================
+   TESTIMONIALS — CLEAN 3-COLUMN BENTO GRID
+   ========================================================================== */
+
+.testimonials-section {
+  padding: var(--section-py) 0;
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.testimonials-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.testimonial-bento-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.testimonial-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.testimonial-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--cobalt-600);
+}
+
+.testimonial-campus-pill {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--slate-100);
+  color: var(--slate-600);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.testimonial-quote {
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--slate-700);
+  flex: 1;
+}
+
+.testimonial-author-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--slate-200);
+}
+
+.testimonial-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 2px solid var(--cobalt-100);
+}
+
+.testimonial-author {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+.testimonial-relation {
+  font-size: 0.82rem;
+  color: var(--slate-500);
+}
+
+@media (max-width: 1024px) {
+  .testimonials-bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .testimonials-bento-grid {
+    gap: 12px;
+  }
+
+  .testimonial-bento-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .testimonial-quote {
+    font-size: 0.84rem;
+    line-height: 1.52;
+  }
+
+  .testimonial-author-row {
+    padding-top: 10px;
+  }
+}

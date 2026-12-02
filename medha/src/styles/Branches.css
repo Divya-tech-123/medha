@@ -1,0 +1,188 @@
+/* ==========================================================================
+   BRANCHES / CAMPUS LOCATION — 2-COLUMN BENTO
+   ========================================================================== */
+
+.branches-section {
+  padding: var(--section-py) 0;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.branches-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.branch-info-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.branch-media-top {
+  position: relative;
+  height: 220px;
+  background: var(--slate-100);
+}
+
+.branch-campus-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.branch-tag-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: var(--cobalt-600);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.branch-body {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.branch-grades-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cobalt-600);
+}
+
+.branch-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.branch-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.branch-meta-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--slate-600);
+}
+
+.branch-meta-item strong {
+  display: block;
+  color: var(--slate-900);
+  font-weight: 600;
+}
+
+.branch-icon {
+  color: var(--cobalt-600);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.branch-features-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.branch-feat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: var(--radius-full);
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--slate-700);
+}
+
+.branch-feat-chip svg {
+  color: var(--cobalt-600);
+}
+
+.branch-map-card {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  min-height: 460px;
+  overflow: hidden;
+  padding: 8px;
+}
+
+.branch-map-iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 444px;
+  border: 0;
+  border-radius: calc(var(--radius-xl) - 6px);
+}
+
+@media (max-width: 960px) {
+  .branches-bento-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .branch-media-top {
+    height: 170px;
+  }
+
+  .branch-body {
+    padding: 18px;
+  }
+
+  .branch-map-card {
+    min-height: 260px;
+  }
+
+  .branch-map-iframe {
+    min-height: 244px;
+  }
+}
+
+@media (max-width: 640px) {
+  .branch-media-top {
+    height: 125px;
+  }
+
+  .branch-body {
+    padding: 14px;
+    gap: 8px;
+  }
+
+  .branch-name {
+    font-size: 1.05rem;
+  }
+
+  .branch-meta-item {
+    font-size: 0.82rem;
+  }
+
+  .branch-map-card {
+    min-height: 200px;
+  }
+
+  .branch-map-iframe {
+    min-height: 184px;
+  }
+}

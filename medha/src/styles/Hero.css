@@ -1,0 +1,145 @@
+/* ==========================================================================
+   HERO — SCROLL-DRIVEN VIDEO & SYNCHRONIZED STORYTELLING
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 560px;
+  overflow: hidden;
+  background-color: #091B45;
+  color: #FFFFFF;
+}
+
+.hero-video-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100%;
+  min-height: 100%;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  display: block;
+}
+
+/* Keep top & center video 100% natural; apply contrast scrim only behind bottom text */
+.hero-contrast-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 27, 69, 0) 0%,
+    rgba(9, 27, 69, 0) 62%,
+    rgba(9, 27, 69, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-story-layer {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: clamp(44px, 7vh, 80px);
+}
+
+.hero-beats-anchor {
+  position: relative;
+  min-height: 150px;
+  max-width: 720px;
+}
+
+.hero-beat-block {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.hero-beat-kicker {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(0.68rem, 1.1vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(191, 219, 254, 0.92);
+  margin-bottom: 10px;
+}
+
+.hero-beat-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4.8vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  text-shadow: 0 4px 24px rgba(2, 6, 23, 0.45);
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  right: 32px;
+  bottom: clamp(44px, 7vh, 80px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(241, 245, 249, 0.8);
+}
+
+.hero-scroll-line {
+  width: 28px;
+  height: 1px;
+  background: rgba(241, 245, 249, 0.65);
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    height: 100svh;
+    min-height: 480px;
+  }
+
+  .hero-story-layer {
+    padding-bottom: 56px;
+  }
+
+  .hero-beats-anchor {
+    min-height: 84px;
+  }
+
+  .hero-scroll-hint {
+    left: 16px;
+    right: auto;
+    bottom: 20px;
+    font-size: 0.68rem;
+  }
+
+  .hero-scroll-line {
+    width: 20px;
+  }
+}

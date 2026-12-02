@@ -1,0 +1,819 @@
+/* ==========================================================================
+   WHY MEDHA SECTION — EDITORIAL PHOTOGRAPHIC STORYTELLING
+   Warm Ivory (#F5F8FC) -> Deep Navy (#102A56) with Gold (#3478F6) accents
+   ========================================================================== */
+
+.why-medha-section {
+  position: relative;
+  background-color: var(--color-ivory);
+  color: var(--color-navy);
+  overflow-x: clip;
+}
+
+/* ==========================================================================
+   1. OPENING — A CHILD'S WORLD
+   ========================================================================== */
+.why-opening {
+  position: relative;
+  min-height: 94vh;
+  padding: clamp(96px, 11vw, 150px) 0 clamp(72px, 8vw, 120px);
+  display: flex;
+  align-items: center;
+  background-color: var(--color-ivory);
+  overflow: hidden;
+}
+
+/* Oversized cropped typographic word "WHY" bleeding off canvas */
+.why-opening-watermark {
+  position: absolute;
+  top: clamp(-36px, -3vw, -10px);
+  left: clamp(-48px, -3.5vw, -16px);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(9.5rem, 24vw, 24rem);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  color: rgba(16, 42, 86, 0.055);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  will-change: clip-path, transform;
+}
+
+.why-opening-container {
+  position: relative;
+  z-index: 3;
+}
+
+.why-opening-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+/* Left Typography Column */
+.why-opening-copy {
+  position: relative;
+  z-index: 4;
+  max-width: 540px;
+}
+
+.why-opening-label-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.why-opening-gold-line {
+  display: block;
+  width: 36px;
+  height: 1.5px;
+  background-color: var(--color-gold);
+  transform-origin: left center;
+}
+
+.why-opening-label {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+}
+
+.why-opening-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2.15rem, 3.9vw, 3.55rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--color-navy);
+  margin-bottom: 26px;
+}
+
+.why-headline-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.why-headline-line-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.why-headline-accent {
+  font-style: italic;
+  color: var(--color-gold-dark);
+}
+
+.why-opening-supporting {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.2vw, 1.14rem);
+  line-height: 1.75;
+  color: var(--color-charcoal-light);
+  max-width: 440px;
+}
+
+/* Right Photographic Collage Column */
+.why-opening-visuals {
+  position: relative;
+  min-height: clamp(420px, 52vw, 620px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main student organic sculptural frame */
+.why-hero-photo-wrap {
+  position: relative;
+  width: clamp(290px, 38vw, 520px);
+  height: clamp(350px, 44vw, 590px);
+  border-radius: 48% 52% 45% 55% / 54% 44% 56% 46%;
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(16, 42, 86, 0.14);
+  z-index: 2;
+  will-change: clip-path, transform;
+}
+
+.why-hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transform: scale(1.06);
+}
+
+/* Subtle organic gold ring behind main portrait */
+.why-hero-photo-ring {
+  position: absolute;
+  width: clamp(310px, 40vw, 548px);
+  height: clamp(370px, 46vw, 618px);
+  border-radius: 52% 48% 55% 45% / 44% 56% 46% 54%;
+  border: 1px solid rgba(52, 120, 246, 0.45);
+  z-index: 1;
+  pointer-events: none;
+  transform: rotate(-4deg);
+}
+
+/* Supporting Detail Photo 1 (Bottom Left Depth) */
+.why-detail-photo-1 {
+  position: absolute;
+  left: clamp(-12px, 1vw, 18px);
+  bottom: clamp(12px, 4vw, 44px);
+  width: clamp(135px, 14vw, 195px);
+  height: clamp(165px, 17vw, 240px);
+  border-radius: 999px 999px 18px 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 44px rgba(16, 42, 86, 0.16);
+  border: 4px solid var(--color-ivory);
+  z-index: 4;
+  will-change: transform, opacity;
+}
+
+.why-detail-photo-1 img,
+.why-detail-photo-2 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Supporting Detail Photo 2 (Top Right Depth) */
+.why-detail-photo-2 {
+  position: absolute;
+  right: clamp(-8px, 1vw, 12px);
+  top: clamp(10px, 3vw, 36px);
+  width: clamp(125px, 13vw, 180px);
+  height: clamp(125px, 13vw, 180px);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(16, 42, 86, 0.14);
+  border: 4px solid var(--color-ivory);
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   3. INTERACTIVE DIFFERENTIATORS — THE MEDHA EXPERIENCE
+   ========================================================================== */
+.why-experience {
+  position: relative;
+  padding: clamp(72px, 9vw, 128px) 0;
+  background-color: var(--color-ivory);
+  border-top: 1px solid rgba(16, 42, 86, 0.08);
+}
+
+.why-experience-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(36px, 5vw, 64px);
+  flex-wrap: wrap;
+}
+
+.why-experience-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+  margin-bottom: 12px;
+}
+
+.why-experience-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 3.2vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-navy);
+  max-width: 580px;
+}
+
+.why-experience-hint {
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+/* 65% Stage / 35% Navigation Split */
+.why-experience-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: start;
+}
+
+/* Interactive Image Stage (~65% width) */
+.why-image-stage {
+  position: sticky;
+  top: 108px;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--color-navy-dark);
+  box-shadow: 0 28px 64px rgba(16, 42, 86, 0.14);
+}
+
+.why-stage-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  will-change: clip-path, opacity, transform;
+}
+
+.why-stage-layer.is-previous {
+  z-index: 1;
+}
+
+.why-stage-layer.is-active {
+  z-index: 2;
+}
+
+.why-stage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.why-stage-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(11, 30, 62, 0.72) 0%,
+    rgba(11, 30, 62, 0.18) 45%,
+    rgba(11, 30, 62, 0.05) 100%
+  );
+  z-index: 3;
+  pointer-events: none;
+}
+
+.why-stage-caption {
+  position: absolute;
+  left: clamp(20px, 3vw, 36px);
+  right: clamp(20px, 3vw, 36px);
+  bottom: clamp(18px, 2.8vw, 32px);
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--color-white);
+}
+
+.why-stage-chapter {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.why-stage-subtitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+.why-stage-counter {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+}
+
+/* Differentiator Navigation (~35% width, no cards or boxes) */
+.why-diff-nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(16, 42, 86, 0.12);
+}
+
+.why-diff-progress-track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(16, 42, 86, 0.08);
+  pointer-events: none;
+}
+
+.why-diff-progress-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  background-color: var(--color-gold);
+  will-change: transform, height;
+}
+
+.why-diff-item {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(16, 42, 86, 0.12);
+  padding: 20px 12px 20px 24px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-family: inherit;
+}
+
+.why-diff-item:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: -2px;
+}
+
+.why-diff-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.why-diff-num {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(16, 42, 86, 0.42);
+  transition: color 0.3s ease, transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.why-diff-item.is-active .why-diff-num {
+  color: var(--color-gold-dark);
+  transform: translateX(2px);
+}
+
+.why-diff-heading-group {
+  flex: 1;
+}
+
+.why-diff-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.28;
+  color: rgba(16, 42, 86, 0.62);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.why-diff-item:hover .why-diff-title,
+.why-diff-item.is-active .why-diff-title {
+  color: var(--color-navy);
+}
+
+.why-diff-item.is-active .why-diff-title {
+  transform: translateX(4px);
+}
+
+.why-diff-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.why-diff-item.is-active .why-diff-details {
+  grid-template-rows: 1fr;
+}
+
+.why-diff-details-inner {
+  overflow: hidden;
+  padding-left: 34px;
+}
+
+.why-diff-desc {
+  padding-top: 10px;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--color-charcoal-light);
+}
+
+.why-diff-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 12px;
+  list-style: none;
+}
+
+.why-diff-highlights li {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--color-navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.why-diff-highlights li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+}
+
+/* ==========================================================================
+   4. SIGNATURE EXPERIENCE — ONE CHILD, MANY POSSIBILITIES
+   ========================================================================== */
+.why-possibilities {
+  position: relative;
+  padding: clamp(96px, 12vw, 170px) 0;
+  background-color: var(--color-ivory);
+  overflow: hidden;
+}
+
+.why-possibilities-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto clamp(48px, 6vw, 84px);
+}
+
+.why-possibilities-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.why-possibilities-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  color: var(--color-navy);
+  line-height: 1.2;
+}
+
+.why-possibilities-canvas {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  min-height: clamp(480px, 56vw, 660px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SVG Fine Connecting Lines */
+.why-possibilities-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.why-connect-line {
+  stroke: rgba(52, 120, 246, 0.55);
+  stroke-width: 1.15;
+  fill: none;
+}
+
+/* Central Student Photograph */
+.why-possibilities-portrait {
+  position: relative;
+  width: clamp(240px, 28vw, 370px);
+  height: clamp(320px, 37vw, 480px);
+  border-radius: 185px;
+  overflow: hidden;
+  box-shadow: 0 32px 72px rgba(16, 42, 86, 0.16);
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.why-possibilities-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+/* Surrounding Expressive Words */
+.why-possibility-word {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  will-change: transform, opacity;
+}
+
+.why-possibility-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+}
+
+.why-possibility-term {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-navy);
+}
+
+.why-possibility-word--tl {
+  top: 8%;
+  left: 4%;
+  text-align: left;
+}
+
+.why-possibility-word--tr {
+  top: 12%;
+  right: 4%;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.why-possibility-word--ml {
+  top: 48%;
+  left: 0%;
+  transform: translateY(-50%);
+}
+
+.why-possibility-word--br {
+  bottom: 14%;
+  right: 5%;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.why-possibility-word--bl {
+  bottom: 8%;
+  left: 10%;
+}
+
+/* ==========================================================================
+   5. FINAL STATEMENT — THE MEDHA DIFFERENCE (#102A56)
+   ========================================================================== */
+.why-closing {
+  position: relative;
+  padding: clamp(100px, 12vw, 175px) 0;
+  background-color: var(--color-ivory);
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+.why-closing-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+}
+
+.why-closing-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 24px;
+}
+
+.why-closing-statement {
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 4.4vw, 3.85rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  color: var(--color-white);
+  margin-bottom: 32px;
+  will-change: clip-path;
+}
+
+.why-closing-statement .text-gold-italic {
+  color: var(--color-gold);
+  font-style: italic;
+}
+
+.why-closing-rule {
+  width: 96px;
+  height: 2px;
+  background-color: var(--color-gold);
+  transform-origin: left center;
+  margin-bottom: 28px;
+}
+
+.why-closing-desc {
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 640px;
+  margin-bottom: 40px;
+}
+
+.why-closing-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(52, 120, 246, 0.65);
+  padding: 12px 0;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.why-closing-cta:hover {
+  color: var(--color-white);
+  border-bottom-color: var(--color-white);
+}
+
+.why-closing-cta-arrow {
+  display: inline-flex;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.why-closing-cta:hover .why-closing-cta-arrow {
+  transform: translateX(7px);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .why-opening {
+    min-height: auto;
+    padding: 88px 0 64px;
+  }
+
+  .why-opening-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .why-opening-copy {
+    max-width: 100%;
+  }
+
+  .why-opening-visuals {
+    min-height: 400px;
+  }
+
+  .why-detail-photo-1 {
+    left: 4%;
+    bottom: 0;
+  }
+
+  .why-detail-photo-2 {
+    right: 4%;
+    top: 0;
+  }
+
+  .why-experience-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .why-image-stage {
+    position: relative;
+    top: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .why-possibilities-canvas {
+    min-height: auto;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .why-possibilities-lines {
+    display: none;
+  }
+
+  .why-possibilities-words-mobile {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px 28px;
+  }
+
+  .why-possibility-word {
+    position: static;
+    transform: none !important;
+    text-align: center;
+    align-items: center;
+  }
+}
+
+@media (max-width: 639px) {
+  .why-opening-watermark {
+    font-size: 7.5rem;
+    top: 12px;
+    left: -12px;
+  }
+
+  .why-hero-photo-wrap {
+    width: 260px;
+    height: 315px;
+  }
+
+  .why-hero-photo-ring {
+    width: 278px;
+    height: 333px;
+  }
+
+  .why-detail-photo-1 {
+    width: 112px;
+    height: 136px;
+  }
+
+  .why-detail-photo-2 {
+    width: 102px;
+    height: 102px;
+  }
+
+  .why-diff-item {
+    padding: 18px 8px 18px 20px;
+  }
+
+  .why-diff-details-inner {
+    padding-left: 0;
+  }
+
+  .why-possibilities-portrait {
+    width: 220px;
+    height: 290px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-closing {
+    background-color: var(--color-navy);
+  }
+}

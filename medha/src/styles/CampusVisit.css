@@ -1,0 +1,214 @@
+/* ==========================================================================
+   CAMPUS VISIT — 2-COLUMN BENTO BOOKING EXPERIENCE
+   ========================================================================== */
+
+.visit-section {
+  padding: var(--section-py) 0;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.visit-bento-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.visit-info-card {
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.visit-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.visit-check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--slate-800);
+}
+
+.visit-check-item svg {
+  color: var(--cobalt-600);
+  flex-shrink: 0;
+}
+
+.visit-direct-box {
+  margin-top: auto;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.visit-direct-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--slate-500);
+  margin-bottom: 4px;
+}
+
+.visit-direct-box strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--slate-900);
+}
+
+/* Booking Form Bento */
+.visit-form-card {
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.visit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.visit-form h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.visit-form-sub {
+  font-size: 0.92rem;
+  color: var(--slate-600);
+  margin-top: -8px;
+}
+
+.visit-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.visit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.visit-field span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--slate-700);
+}
+
+.visit-field input,
+.visit-field select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--slate-300);
+  background: #FFFFFF;
+  color: var(--slate-900);
+  font-size: 0.92rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.visit-field input:focus,
+.visit-field select:focus {
+  outline: none;
+  border-color: var(--cobalt-600);
+  box-shadow: 0 0 0 3px var(--cobalt-100);
+}
+
+.visit-success-state {
+  text-align: center;
+  padding: 24px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.visit-success-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-full);
+  background: var(--cobalt-50);
+  color: var(--cobalt-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visit-success-state h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.visit-success-state p {
+  font-size: 0.95rem;
+  color: var(--slate-600);
+  max-width: 420px;
+}
+
+@media (max-width: 960px) {
+  .visit-bento-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .visit-info-card,
+  .visit-form-card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .visit-info-card,
+  .visit-form-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .visit-form {
+    gap: 12px;
+  }
+
+  .visit-form h3 {
+    font-size: 1.12rem;
+  }
+
+  .visit-field input,
+  .visit-field select {
+    padding: 9px 11px;
+    font-size: 0.85rem;
+  }
+
+  .visit-direct-box {
+    padding: 12px;
+    gap: 10px;
+    grid-template-columns: 1fr;
+  }
+
+  .visit-form-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
